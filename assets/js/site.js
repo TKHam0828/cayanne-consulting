@@ -33,6 +33,15 @@
   $('[data-case-on]').forEach(function (el) { el.hidden = !showCase; });
   $('[data-case-off]').forEach(function (el) { el.hidden = showCase; });
 
+  // 실적 칸 스토어 화면: 기본 = 컨설팅한 책 칸의 표지·제목·작가를 흐리게(a), 동의 뒤 caseShowTitle: true = 선명(b), showCase: false = 카이안 책만 강조(c)
+  $('[data-proof-img]').forEach(function (img) {
+    var v = !showCase ? 'c' : (C.caseShowTitle ? 'b' : 'a');
+    img.src = 'assets/img/proof-' + v + '.webp';
+    img.setAttribute('data-proof-variant', v);
+    if (v === 'c') img.alt = '디하북스 스토어 베스트셀러 화면. 첫 줄 세 번째가 카이안의 『스마트 유튜브』입니다. 다른 책은 흐리게 가렸습니다.';
+    if (v === 'b') img.alt = '디하북스 스토어 베스트셀러 화면. 첫 줄 세 번째가 카이안의 『스마트 유튜브』(직접 쓴 책), 둘째 줄 네 번째가 컨설팅한 책(NEW, 베스트셀러)입니다. 나머지 책은 흐리게 가렸습니다.';
+  });
+
   // 성과 카드: 가린 이름, 책 제목(동의 뒤에만)
   var names = C.caseNames || {};
   var titles = C.caseTitles || {};
