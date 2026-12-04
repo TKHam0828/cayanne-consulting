@@ -41,9 +41,9 @@
     if (v === 'c') img.alt = '디하북스 스토어 베스트셀러 화면. 첫 줄 세 번째가 카이안의 『스마트 유튜브』입니다. 다른 책은 흐리게 가렸습니다.';
     if (v === 'b' && has((C.caseTitles || {}).c1)) {
       var who = has((C.caseNames || {}).c1) ? C.caseNames.c1 + '님 ' : '';
-      $('[data-legend-consult]').forEach(function (s) { s.textContent = '컨설팅한 책: ' + who + '『' + C.caseTitles.c1 + '』, 둘째 줄 세 번째'; });
+      $('[data-legend-consult]').forEach(function (s) { s.textContent = '컨설팅한 책: ' + who + '『' + C.caseTitles.c1 + '』, 둘째 줄 첫 번째'; });
     }
-    if (v === 'b') img.alt ='디하북스 스토어 베스트셀러 화면. 첫 줄 세 번째가 카이안의 『스마트 유튜브』(직접 쓴 책), 둘째 줄 세 번째가 컨설팅한 책(NEW, 베스트셀러)입니다. 나머지 책은 흐리게 가렸습니다.';
+    if (v === 'b') img.alt ='디하북스 스토어 베스트셀러 화면. 첫 줄 세 번째가 카이안의 『스마트 유튜브』(직접 쓴 책), 둘째 줄 첫 번째가 컨설팅한 책(베스트셀러)입니다. 나머지 책은 흐리게 가렸습니다.';
   });
 
   // 성과 카드: 가린 이름, 책 제목(동의 뒤에만)
