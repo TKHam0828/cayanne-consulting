@@ -16,16 +16,12 @@
   var bizFilled = ['name', 'owner', 'regNo', 'address'].some(function (k) { return has(biz[k]); });
   var empty = {
     applyUrl: !has(C.applyUrl),
-    priceStandard: !has(C.priceStandard),
-    priceExpert: !has(C.priceExpert),
     business: !bizFilled,
     report: showReport && !C.reportConfirmed,
     reviews1: showCase && !reviews.some(function (r) { return +r.case === 1; }),
     reviews2: showCase && !reviews.some(function (r) { return +r.case === 2; }),
     caseTitle: showCase && !C.caseShowTitle,
-    breakeven: !(C.breakevenFees && C.breakevenFees.length),
-    editCount: true,   // 수정 횟수: 가격 확정 때 정함(검토용에서만 보임)
-    beSheet: true      // 손익분기점 계산서·시트를 어느 구성에 드릴지(검토용에서만 보임)
+    editCount: true    // 수정 횟수: 상담 때 정함(검토용에서만 보임)
   };
   $('[data-need]').forEach(function (el) {
     el.hidden = !(review && empty[el.getAttribute('data-need')]);
@@ -97,29 +93,6 @@
       if (!review) a.parentNode.insertBefore(note, a.nextSibling);
     });
   }
-
-  // 가격
-  if (has(C.priceStandard)) $('[data-price="standard"]').forEach(function (e) { e.textContent = C.priceStandard; });
-  if (has(C.priceExpert)) $('[data-price="expert"]').forEach(function (e) { e.textContent = C.priceExpert; });
-
-  // 손익분기점: 컨설팅비가 들어오면 본전 부수 열을 계산해 붙인다(정산 대상 금액 = 책값 x 65%, 소수점 올림)
-  var fees = (C.breakevenFees || []).filter(function (n) { return typeof n === 'number' && n > 0; });
-  $('[data-be]').forEach(function (t) {
-    if (!fees.length) return;
-    var head = t.tHead.rows[0];
-    fees.forEach(function (f) {
-      var th = document.createElement('th'); th.scope = 'col';
-      th.textContent = (f / 10000).toLocaleString('ko-KR') + '만 원 본전'; head.appendChild(th);
-    });
-    $('tbody tr', t).forEach(function (tr) {
-      var price = +tr.getAttribute('data-price');
-      fees.forEach(function (f) {
-        var td = document.createElement('td');
-        td.textContent = Math.ceil(f / (price * 0.65)) + '부'; tr.appendChild(td);
-      });
-    });
-    $('[data-be-fee]').forEach(function (e) { e.hidden = false; });
-  });
 
   // 문의 메일
   if (has(C.contactEmail)) {
