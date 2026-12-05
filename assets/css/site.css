@@ -300,6 +300,9 @@ section { padding: 96px 0; }
 .cv span { display: block; font-size: 16px; color: var(--gr); margin-top: 2px; }
 .studio { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
 .studio img { border-radius: 10px; border: 1px solid var(--line); }
+.host-studio { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); }
+.host-studio-h { font-size: 20px; font-weight: 800; color: var(--ink); }
+.host-studio .studio { margin-top: 18px; }
 
 /* 진행 순서 */
 .steps { padding-top: 24px; }
