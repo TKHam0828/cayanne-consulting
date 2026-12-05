@@ -219,7 +219,7 @@ section { padding: 96px 0; }
 .dv-h { display: flex; align-items: center; gap: 12px; margin-top: 40px; }
 .dv-h h3 { font-size: 22px; font-weight: 800; }
 .dv-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
-.dv-grid.x3 { grid-template-columns: repeat(3, 1fr); }
+.dv-grid.x3 { grid-template-columns: repeat(2, 1fr); }
 .dv { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
 .dv .pic { background: var(--lg); aspect-ratio: 4 / 5; overflow: hidden; display: grid; place-items: center; }
 .dv .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -389,7 +389,7 @@ section { padding: 96px 0; }
   .fit-cards p { margin-top: 0; }
   .plan-grid { grid-template-columns: 1fr; }
   .dv-grid { grid-template-columns: repeat(3, 1fr); }
-  .dv-grid.x3 { grid-template-columns: repeat(3, 1fr); }
+  .dv-grid.x3 { grid-template-columns: repeat(2, 1fr); }
   .sessions-top { grid-template-columns: 1fr; } .sessions-top figure { max-width: 380px; }
   .rcardx { grid-template-columns: 72px 1fr; } .rcardx .out { grid-column: 1 / -1; }
   .auto-in, .faq-in { grid-template-columns: 1fr; gap: 28px; }
