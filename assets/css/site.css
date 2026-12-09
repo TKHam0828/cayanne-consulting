@@ -147,7 +147,7 @@ section { padding: 96px 0; }
 .revbox { border-top: 1px dashed var(--line); padding: 20px 26px 26px; background: #FBFDFC; }
 .revbox h4 { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: var(--gr); }
 .bubble { position: relative; margin: 0 0 14px; padding: 16px 18px; border-radius: 16px 16px 16px 4px; background: var(--lg); border: 1px solid #BFDCCB; font-size: 16px; }
-.bubble blockquote { margin: 0; font-size: 16px; line-height: 1.65; }
+.bubble blockquote { margin: 0; font-size: 16px; line-height: 1.65; white-space: pre-line; }
 .bubble figcaption { margin-top: 8px; font-size: 14px; color: var(--gr); }
 .bubble img { border-radius: 10px; margin-bottom: 10px; max-width: 100%; }
 .bubble-empty { background: #fff; border: 2px dashed #BFDCCB; color: var(--gr); display: flex; align-items: center; gap: 12px; }
