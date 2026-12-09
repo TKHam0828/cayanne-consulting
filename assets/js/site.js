@@ -29,6 +29,7 @@
 
   // 회차별 결과 보고서 항목 / 성과 구간 켜고 끄기
   $('[data-report-item]').forEach(function (el) { el.hidden = !showReport; });
+  $('[data-data-samples]').forEach(function (el) { el.hidden = C.showDataSamples === false; });
   $('[data-case-section]').forEach(function (el) { el.hidden = !showCase; });
   $('[data-case-on]').forEach(function (el) { el.hidden = !showCase; });
   $('[data-case-off]').forEach(function (el) { el.hidden = showCase; });
