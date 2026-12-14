@@ -92,8 +92,9 @@
         out.appendChild(q);
       });
     } else {
-      box.hidden = !review;
-      if (slot) slot.hidden = !review;
+      var keep = Array.isArray(C.reviewSlots) && C.reviewSlots.indexOf(n) >= 0;   // 후기 받기 전 빈칸을 미리 보이게 할 사례
+      box.hidden = !(review || keep);
+      if (slot) slot.hidden = !(review || keep);
     }
   });
 

@@ -445,3 +445,5 @@ section { padding: 96px 0; }
   .dv-grid { grid-template-columns: 1fr; }
   .step-row { grid-template-columns: 1fr; }
 }
+/* 서울노마드님 후기 자리(후기 받기 전 빈칸) */
+.revbox[data-reviews="2"] .bubble-empty { min-height: 200px; justify-content: center; }
