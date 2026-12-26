@@ -73,23 +73,64 @@
     if (list.length) {
       box.hidden = false;
       if (slot) slot.hidden = true;
-      list.forEach(function (r) {
+      list.forEach(function (r, k) {
         var q = document.createElement('figure');
-        q.className = 'bubble';
+        q.className = 'bubble rev';
+        if (has(r.title)) {                       // 원문에서 뽑은 대표 문장(크게)
+          var t = document.createElement('p');
+          t.className = 'rev-title'; t.textContent = r.title; q.appendChild(t);
+        }
         if (has(r.image)) {
           var im = document.createElement('img');
           im.src = r.image; im.alt = '수강생 후기 캡처'; im.loading = 'lazy';
           q.appendChild(im);
         }
         if (has(r.text)) {
-          var p = document.createElement('blockquote');
-          p.textContent = r.text; q.appendChild(p);
+          var bq = document.createElement('blockquote');
+          bq.className = 'rev-body';
+          bq.id = 'rev-' + n + '-' + k;
+          var hl = Array.isArray(r.hl) ? r.hl.filter(has) : [];
+          // 문단은 빈 줄로 나누고, 문단 안 줄바꿈(메신저 줄바꿈)은 띄어쓰기로 이어 읽기 쉽게
+          r.text.split(/\n\s*\n/).forEach(function (para) {
+            var pe = document.createElement('p');
+            var s = para.replace(/\s*\n\s*/g, ' ').trim();
+            while (s) {                            // 강조 구절은 <mark>로, 나머지는 글자 그대로(textContent)
+              var at = -1, hit = '';
+              hl.forEach(function (h) { var i = s.indexOf(h); if (i >= 0 && (at < 0 || i < at)) { at = i; hit = h; } });
+              if (at < 0) { pe.appendChild(document.createTextNode(s)); break; }
+              if (at > 0) pe.appendChild(document.createTextNode(s.slice(0, at)));
+              var mk = document.createElement('mark'); mk.textContent = hit; pe.appendChild(mk);
+              s = s.slice(at + hit.length);
+            }
+            bq.appendChild(pe);
+          });
+          q.appendChild(bq);
+          var more = document.createElement('button');
+          more.type = 'button'; more.className = 'rev-more';
+          more.setAttribute('aria-controls', bq.id); more.setAttribute('aria-expanded', 'false');
+          more.textContent = '후기 전체 보기';
+          more.addEventListener('click', function () {
+            var open = q.classList.toggle('is-open');
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            more.textContent = open ? '접기' : '후기 전체 보기';
+          });
+          q.appendChild(more);
+          q.classList.add('is-clamp');
         }
         if (has(r.who)) {
           var c = document.createElement('figcaption');
-          c.textContent = r.who; q.appendChild(c);
+          var av = document.createElement('span');
+          av.className = 'rev-av'; av.setAttribute('aria-hidden', 'true'); av.textContent = r.who.trim().charAt(0);
+          var nm = document.createElement('span');
+          nm.textContent = r.who;
+          c.appendChild(av); c.appendChild(nm); q.appendChild(c);
         }
         out.appendChild(q);
+        // 짧아서 접을 필요가 없으면 버튼 숨김
+        requestAnimationFrame(function () {
+          var bq2 = q.querySelector('.rev-body'), btn = q.querySelector('.rev-more');
+          if (bq2 && btn && bq2.scrollHeight <= bq2.clientHeight + 4) { q.classList.remove('is-clamp'); btn.hidden = true; }
+        });
       });
     } else {
       var keep = Array.isArray(C.reviewSlots) && C.reviewSlots.indexOf(n) >= 0;   // 후기 받기 전 빈칸을 미리 보이게 할 사례
